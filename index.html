@@ -4,17 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lista de Desejos — Amigo Secreto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-hover: #263349;
+      --bg: #070b14;
+      --card: rgba(20, 29, 47, 0.85);
+      --card-hover: rgba(28, 40, 64, 0.95);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-hover: #0284c7;
-      --badge-bg: rgba(56, 189, 248, 0.15);
-      --border: #334155;
+      --accent-2: #818cf8;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(56, 189, 248, 0.45);
     }
 
     * {
@@ -24,153 +27,209 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.18), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 20%, rgba(129, 140, 248, 0.12), transparent);
       color: var(--text);
       line-height: 1.5;
-      padding: 2rem 1rem 4rem;
+      padding: 2.25rem 1rem 4.5rem;
+      min-height: 100vh;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
+    /* Barra de configuração rápida (some automaticamente no código final) */
     .editor-bar {
-      background: #1e293b;
-      border: 1px dashed #38bdf8;
-      border-radius: 12px;
-      padding: 1rem;
-      margin-bottom: 1.75rem;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 2.25rem;
       text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.85rem;
       align-items: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
     .editor-bar p {
-      font-size: 0.85rem;
-      color: #cbd5e1;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      max-width: 680px;
     }
 
     .export-btn {
-      background: #22c55e;
-      color: #052e16;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
       border: none;
+      font-family: inherit;
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 0.7rem 1.25rem;
-      border-radius: 8px;
+      font-size: 0.92rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 10px;
       cursor: pointer;
+      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.35);
+      transition: transform 0.15s ease;
     }
 
     .export-btn:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
+    /* Cabeçalho */
     header {
       text-align: center;
-      margin-bottom: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .top-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
     }
 
     h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.02em;
+      font-size: clamp(1.85rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.6rem;
+      background: linear-gradient(to right, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 1.25rem;
+      font-size: 1.02rem;
+      max-width: 520px;
+      margin: 0 auto 1.5rem;
     }
 
     .sizes-box {
       display: inline-flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: center;
-      gap: 0.75rem;
-      background: var(--card);
+      gap: 0.65rem;
+      background: rgba(15, 23, 42, 0.75);
       border: 1px solid var(--border);
-      padding: 0.75rem 1.25rem;
+      backdrop-filter: blur(10px);
+      padding: 0.65rem 1.25rem;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      color: #cbd5e1;
     }
 
     .size-tag {
-      background: var(--badge-bg);
-      color: var(--accent);
-      font-weight: 600;
-      padding: 0.2rem 0.75rem;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-weight: 700;
+      padding: 0.22rem 0.8rem;
       border-radius: 999px;
     }
 
+    /* Grade de Produtos (3x2 no PC, 1 coluna no celular) */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.6rem;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 20px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, background 0.2s ease;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
 
     .card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-6px);
       background: var(--card-hover);
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.5);
     }
 
     .img-wrapper {
       width: 100%;
-      height: 240px;
+      height: 250px;
       background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       position: relative;
+      border-bottom: 1px solid var(--border);
     }
 
     .img-wrapper img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      padding: 0.75rem;
+      padding: 1rem;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .img-wrapper img {
+      transform: scale(1.04);
     }
 
     .store-badge {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(15, 23, 42, 0.85);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      backdrop-filter: blur(4px);
+      top: 12px;
+      left: 12px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .store-badge.ml {
+      background: #facc15;
+      color: #1e1b4b;
+    }
+
+    .store-badge.berzerk {
+      background: #dc2626;
+      color: #ffffff;
     }
 
     .upload-label {
       position: absolute;
-      bottom: 10px;
-      right: 10px;
+      bottom: 12px;
+      right: 12px;
       background: #0f172a;
       color: #38bdf8;
-      border: 1px solid #38bdf8;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.35rem 0.7rem;
-      border-radius: 8px;
+      border: 1.5px solid #38bdf8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     }
 
     .upload-label input {
@@ -178,49 +237,68 @@
     }
 
     .card-body {
-      padding: 1.25rem;
+      padding: 1.35rem;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
 
+    .category-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
     .card-title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 0.45rem;
+      color: #f8fafc;
     }
 
     .card-note {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
       flex: 1;
     }
 
+    .card-note strong {
+      color: #e2e8f0;
+    }
+
     .btn {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
       width: 100%;
-      text-align: center;
-      background: var(--accent);
-      color: #0f172a;
-      font-weight: 700;
-      font-size: 0.95rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #060913;
+      font-weight: 800;
+      font-size: 0.92rem;
       text-decoration: none;
-      padding: 0.75rem 1rem;
-      border-radius: 10px;
-      transition: background 0.2s ease;
+      padding: 0.82rem 1rem;
+      border-radius: 12px;
+      transition: opacity 0.2s ease, transform 0.15s ease;
     }
 
     .btn:hover {
-      background: var(--accent-hover);
-      color: #ffffff;
+      opacity: 0.92;
+      transform: translateY(-1px);
     }
 
     footer {
       text-align: center;
-      margin-top: 3rem;
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.88rem;
     }
   </style>
 </head>
@@ -228,13 +306,14 @@
   <div class="container">
 
     <div class="editor-bar" id="editorBar">
-      <p>📸 <strong>Passo rápido:</strong> Toque em <em>"Escolher Foto"</em> em cada item abaixo para colocar os prints da sua galeria. Depois, toque no botão verde para copiar o código final já com as imagens!</p>
-      <button class="export-btn" onclick="copiarCodigoFinal()">📋 Copiar Código Pronto (com as fotos)</button>
+      <p>📸 <strong>Toque em "📷 Colocar Foto"</strong> em cada um dos 6 itens abaixo para selecionar as imagens da sua galeria. Quando terminar, toque no botão verde para copiar o código pronto já com as fotos dentro!</p>
+      <button class="export-btn" onclick="copiarCodigoFinal()">✅ Copiar Código Final com as Fotos</button>
     </div>
 
     <header>
+      <span class="top-pill">✨ Amigo Secreto</span>
       <h1>🎁 Opções de Presente</h1>
-      <p class="subtitle">Algumas ideias para facilitar a vida no amigo secreto!</p>
+      <p class="subtitle">Algumas sugestões para facilitar a escolha — qualquer uma delas vai ser incrível!</p>
       <div class="sizes-box">
         <span>📏 Referência de medidas:</span>
         <span class="size-tag">Camisa: M</span>
@@ -248,31 +327,33 @@
       <article class="card">
         <div class="img-wrapper">
           <span class="store-badge">Amazon</span>
-          <img id="img1" src="https://placehold.co/400x400/e2e8f0/1e293b?text=Smartwatch+Preto" alt="Smartwatch Redondo Preto" />
-          <label class="upload-label">📷 Escolher Foto
+          <img id="img1" src="https://placehold.co/500x500/f1f5f9/0f172a?text=1.+Smartwatch+Preto" alt="Smartwatch Redondo Preto" />
+          <label class="upload-label">📷 Colocar Foto
             <input type="file" accept="image/*" onchange="carregarFoto(event, 'img1')" />
           </label>
         </div>
         <div class="card-body">
+          <span class="category-tag">Tech & Estilo</span>
           <h2 class="card-title">Smartwatch Redondo Preto</h2>
-          <p class="card-note">Cor: <strong>Preto</strong> — Disponível na Amazon.</p>
-          <a href="https://a.co/d/091fLzqJ" target="_blank" rel="noopener noreferrer" class="btn">Ver na loja ↗</a>
+          <p class="card-note">Modelo redondo com pulseira <strong>Preta</strong>.</p>
+          <a href="https://a.co/d/091fLzqJ" target="_blank" rel="noopener noreferrer" class="btn">Ver na Amazon ↗</a>
         </div>
       </article>
 
       <!-- ITEM 2 -->
       <article class="card">
         <div class="img-wrapper">
-          <span class="store-badge">Mercado Livre</span>
-          <img id="img2" src="https://placehold.co/400x400/fef08a/1e293b?text=Microfone+Lapela+J6" alt="Microfone de Lapela Sem Fio Duplo J6" />
-          <label class="upload-label">📷 Escolher Foto
+          <span class="store-badge ml">Mercado Livre</span>
+          <img id="img2" src="https://placehold.co/500x500/fef9c3/1e1b4b?text=2.+Microfone+Lapela+J6" alt="Microfone de Lapela Sem Fio Duplo J6" />
+          <label class="upload-label">📷 Colocar Foto
             <input type="file" accept="image/*" onchange="carregarFoto(event, 'img2')" />
           </label>
         </div>
         <div class="card-body">
+          <span class="category-tag">Áudio & Gravação</span>
           <h2 class="card-title">Microfone de Lapela Sem Fio Duplo J6</h2>
-          <p class="card-note">Kit com 2 microfones + receptor — Mercado Livre.</p>
-          <a href="https://meli.la/2BJpyvE" target="_blank" rel="noopener noreferrer" class="btn">Ver na loja ↗</a>
+          <p class="card-note">Kit completo com 2 microfones sem fio + receptor.</p>
+          <a href="https://meli.la/2BJpyvE" target="_blank" rel="noopener noreferrer" class="btn">Ver no Mercado Livre ↗</a>
         </div>
       </article>
 
@@ -280,31 +361,33 @@
       <article class="card">
         <div class="img-wrapper">
           <span class="store-badge">Amazon</span>
-          <img id="img3" src="https://placehold.co/400x400/bae6fd/1e293b?text=O+Silmarillion" alt="Livro O Silmarillion - J.R.R. Tolkien" />
-          <label class="upload-label">📷 Escolher Foto
+          <img id="img3" src="https://placehold.co/500x500/e0f2fe/0c4a6e?text=3.+O+Silmarillion" alt="Livro O Silmarillion - J.R.R. Tolkien" />
+          <label class="upload-label">📷 Colocar Foto
             <input type="file" accept="image/*" onchange="carregarFoto(event, 'img3')" />
           </label>
         </div>
         <div class="card-body">
-          <h2 class="card-title">Livro: O Silmarillion — J.R.R. Tolkien</h2>
-          <p class="card-note">Edição ilustrada por Ted Nasmith — Amazon.</p>
-          <a href="https://a.co/d/09Tt84TF" target="_blank" rel="noopener noreferrer" class="btn">Ver na loja ↗</a>
+          <span class="category-tag">Literatura • Tolkien</span>
+          <h2 class="card-title">O Silmarillion — J.R.R. Tolkien</h2>
+          <p class="card-note">Edição especial ilustrada por <strong>Ted Nasmith</strong>.</p>
+          <a href="https://a.co/d/09Tt84TF" target="_blank" rel="noopener noreferrer" class="btn">Ver na Amazon ↗</a>
         </div>
       </article>
 
       <!-- ITEM 4 -->
       <article class="card">
         <div class="img-wrapper">
-          <span class="store-badge">Berzerk</span>
-          <img id="img4" src="https://placehold.co/400x400/fecaca/1e293b?text=Oversized+Bear" alt="Camiseta Oversized Bear - Berzerk" />
-          <label class="upload-label">📷 Escolher Foto
+          <span class="store-badge berzerk">Berzerk</span>
+          <img id="img4" src="https://placehold.co/500x500/fee2e2/7f1d1d?text=4.+Oversized+Bear" alt="Camiseta Oversized Bear - Berzerk" />
+          <label class="upload-label">📷 Colocar Foto
             <input type="file" accept="image/*" onchange="carregarFoto(event, 'img4')" />
           </label>
         </div>
         <div class="card-body">
+          <span class="category-tag">Streetwear</span>
           <h2 class="card-title">Camiseta Oversized Bear — Berzerk</h2>
-          <p class="card-note">Tamanho: <strong>M</strong> — Loja oficial Berzerk.</p>
-          <a href="https://berzerk.com.br/products/oversized-bear" target="_blank" rel="noopener noreferrer" class="btn">Ver na loja ↗</a>
+          <p class="card-note">Tamanho: <strong>M</strong> • Modelagem oversized preta.</p>
+          <a href="https://berzerk.com.br/products/oversized-bear" target="_blank" rel="noopener noreferrer" class="btn">Ver na Berzerk ↗</a>
         </div>
       </article>
 
@@ -312,22 +395,40 @@
       <article class="card">
         <div class="img-wrapper">
           <span class="store-badge">Amazon</span>
-          <img id="img5" src="https://placehold.co/400x400/bbf7d0/1e293b?text=Gift+Card+Xbox+100" alt="Cartão Presente Xbox R$ 100" />
-          <label class="upload-label">📷 Escolher Foto
+          <img id="img5" src="https://placehold.co/500x500/dcfce7/14532d?text=5.+Gift+Card+Xbox+R%24100" alt="Cartão Presente Xbox R$ 100" />
+          <label class="upload-label">📷 Colocar Foto
             <input type="file" accept="image/*" onchange="carregarFoto(event, 'img5')" />
           </label>
         </div>
         <div class="card-body">
+          <span class="category-tag">Games</span>
           <h2 class="card-title">Cartão Presente Digital Xbox — R$ 100</h2>
           <p class="card-note">Código digital para jogos, complementos ou Game Pass.</p>
-          <a href="https://a.co/d/07tuiIR2" target="_blank" rel="noopener noreferrer" class="btn">Ver na loja ↗</a>
+          <a href="https://a.co/d/07tuiIR2" target="_blank" rel="noopener noreferrer" class="btn">Ver na Amazon ↗</a>
+        </div>
+      </article>
+
+      <!-- ITEM 6 -->
+      <article class="card">
+        <div class="img-wrapper">
+          <span class="store-badge">Amazon</span>
+          <img id="img6" src="https://placehold.co/500x500/e2e8f0/1e293b?text=6.+Kit+Xiaomi+Wiha" alt="Kit de Ferramentas de Precisão Xiaomi Mi x Wiha" />
+          <label class="upload-label">📷 Colocar Foto
+            <input type="file" accept="image/*" onchange="carregarFoto(event, 'img6')" />
+          </label>
+        </div>
+        <div class="card-body">
+          <span class="category-tag">TI & Manutenção</span>
+          <h2 class="card-title">Kit Ferramentas de Precisão Xiaomi Mi x Wiha</h2>
+          <p class="card-note">Estojo magnético em alumínio com <strong>24 pontas</strong> de aço.</p>
+          <a href="https://www.amazon.com.br/s?k=kit+ferramentas+precisao+xiaomi+wiha" target="_blank" rel="noopener noreferrer" class="btn">Ver na Amazon ↗</a>
         </div>
       </article>
 
     </main>
 
     <footer>
-      Qualquer uma das opções acima já vai deixar o presenteado muito feliz!
+      Feito para facilitar o amigo secreto 🎁 • Obrigado pelo carinho!
     </footer>
   </div>
 
@@ -340,7 +441,7 @@
         const imgTemp = new Image();
         imgTemp.onload = function() {
           const canvas = document.createElement('canvas');
-          const maxSide = 600;
+          const maxSide = 650;
           let w = imgTemp.width;
           let h = imgTemp.height;
           if (w > maxSide || h > maxSide) {
@@ -353,7 +454,7 @@
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, w, h);
           ctx.drawImage(imgTemp, 0, 0, w, h);
-          document.getElementById(imgId).src = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById(imgId).src = canvas.toDataURL('image/jpeg', 0.85);
         };
         imgTemp.src = e.target.result;
       };
@@ -370,7 +471,7 @@
 
       const htmlFinal = '<!DOCTYPE html>\n' + clone.outerHTML;
       navigator.clipboard.writeText(htmlFinal).then(() => {
-        alert('✅ Código copiado! Agora vá no seu index.html no GitHub, apague tudo, cole esse novo código e salve.');
+        alert('✅ Código copiado com as 6 fotos! Agora cole no seu index.html no GitHub e salve.');
       }).catch(() => {
         const ta = document.createElement('textarea');
         ta.value = htmlFinal;
@@ -378,7 +479,7 @@
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        alert('✅ Código copiado! Agora cole no seu index.html no GitHub e salve.');
+        alert('✅ Código copiado com as 6 fotos! Agora cole no seu index.html no GitHub e salve.');
       });
     }
   </script>
