@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Desejos - Amigo Secreto</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263349;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --badge-bg: rgba(56, 189, 248, 0.15);
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sizes-box {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .size-tag {
+      background: var(--badge-bg);
+      color: var(--accent);
+      font-weight: 600;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--card-hover);
+    }
+
+    .img-wrapper {
+      width: 100%;
+      height: 240px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 0.75rem;
+    }
+
+    .store-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎁 Opções de Presente</h1>
+      <p class="subtitle">Algumas ideias para facilitar a vida no amigo secreto!</p>
+      <div class="sizes-box">
+        <span>📏 Referência de medidas:</span>
+        <span class="size-tag">Camisa: M</span>
+        <span class="size-tag">Calça: 38</span>
+      </div>
+    </header>
+
+    <main class="grid">
+
+      <!-- ITEM 1 (AMAZON) -->
+      <article class="card">
+        <div class="img-wrapper">
+          <span class="store-badge">Amazon</span>
+          <!-- TROQUE O SRC ABAIXO PELO LINK DA FOTO -->
+          <img src="https://placehold.co/400x400/e2e8f0/1e293b?text=Opção+1+(Amazon)" alt="Opção 1" />
+        </div>
+        <div class="card-body">
+          <!-- TROQUE O TÍTULO E OBSERVAÇÃO ABAIXO -->
+          <h2 class="card-title">Opção 1 — Produto Amazon</h2>
+          <p class="card-note">Clique abaixo para ver detalhes na Amazon.</p>
+          <a href="https://a.co/d/091fLzqJ" target="_blank" rel="noopener noreferrer" class="btn">Ver na loja ↗</a>
+        </div>
+      </article>
+
+      <!-- ITEM 2 (MERCADO LIVRE) -->
+      <article class="card">
+        <div class="img-wrapper">
+          <span class="store-badge">Mercado Livre</span>
+          <!-- TROQUE O SRC ABAIXO PELO LINK DA FOTO -->
+          <img src="https://placehold.co/400x400/fef08a/1e293b?text=Opção+2+(Mercado+Livre)" alt="Opção 2" />
+        </div>
+        <div class="card-body">
+          <!-- TROQUE O TÍTULO E OBSERVAÇÃO ABAIXO -->
+          <h2 class="card-title">Opção 2 — Produto Mercado Livre</h2>
+          <p class="card-note">Clique abaixo para ver detalhes no Mercado Livre.</p>
+          <a href="https://meli.la/2BJpyvE" target="_blank" rel="noopener noreferrer" class="btn">Ver na loja ↗</a>
+        </div>
+      </article>
+
+      <!-- ITEM 3 (AMAZON) -->
+      <article class="card">
+        <div class="img-wrapper">
+          <span class="store-badge">Amazon</span>
+          <!-- TROQUE O SRC ABAIXO PELO LINK DA FOTO -->
+          <img src="https://placehold.co/400x400/e2e8f0/1e293b?text=Opção+3+(Amazon)" alt="Opção 3" />
+        </div>
+        <div class="card-body">
+          <!-- TROQUE O TÍTULO E OBSERVAÇÃO ABAIXO -->
+          <h2 class="card-title">Opção 3 — Produto Amazon</h2>
+          <p class="card-note">Clique abaixo para ver detalhes na Amazon.</p>
+          <a href="https://a.co/d/09Tt84TF" target="_blank" rel="noopener noreferrer" class="btn">Ver na loja ↗</a>
+        </div>
+      </article>
+
+      <!-- ITEM 4 (BERZERK - JÁ PREENCHIDO) -->
+      <article class="card">
+        <div class="img-wrapper">
+          <span class="store-badge">Berzerk</span>
+          <img src="https://berzerk.com.br/cdn/shop/files/1_9e94e437-f381-4090-9f5c-32c82a70a67e.png?v=1730918850" alt="Camiseta Oversized Bear - Berzerk" />
+        </div>
+        <div class="card-body">
+          <h2 class="card-title">Camiseta Oversized Bear — Berzerk</h2>
+          <p class="card-note">Tamanho: <strong>M</strong></p>
+          <a href="https://berzerk.com.br/products/oversized-bear" target="_blank" rel="noopener noreferrer" class="btn">Ver na loja ↗</a>
+        </div>
+      </article>
+
+      <!-- ITEM 5 (AMAZON) -->
+      <article class="card">
+        <div class="img-wrapper">
+          <span class="store-badge">Amazon</span>
+          <!-- TROQUE O SRC ABAIXO PELO LINK DA FOTO -->
+          <img src="https://placehold.co/400x400/e2e8f0/1e293b?text=Opção+5+(Amazon)" alt="Opção 5" />
+        </div>
+        <div class="card-body">
+          <!-- TROQUE O TÍTULO E OBSERVAÇÃO ABAIXO -->
+          <h2 class="card-title">Opção 5 — Produto Amazon</h2>
+          <p class="card-note">Clique abaixo para ver detalhes na Amazon.</p>
+          <a href="https://a.co/d/07tuiIR2" target="_blank" rel="noopener noreferrer" class="btn">Ver na loja ↗</a>
+        </div>
+      </article>
+
+    </main>
+
+    <footer>
+      Qualquer uma das opções acima já vai deixar o presenteado muito feliz!
+    </footer>
+  </div>
+</body>
+</html>
