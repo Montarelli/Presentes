@@ -36,6 +36,39 @@
       margin: 0 auto;
     }
 
+    .editor-bar {
+      background: #1e293b;
+      border: 1px dashed #38bdf8;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .editor-bar p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .export-btn {
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .export-btn:active {
+      transform: scale(0.98);
+    }
+
     header {
       text-align: center;
       margin-bottom: 2.5rem;
@@ -95,20 +128,28 @@
       background: var(--card-hover);
     }
 
-    .art-wrapper {
+    .img-wrapper {
       width: 100%;
-      height: 210px;
+      height: 240px;
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       position: relative;
-      padding: 1.5rem;
+    }
+
+    .img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 0.75rem;
     }
 
     .store-badge {
       position: absolute;
-      top: 12px;
-      left: 12px;
+      top: 10px;
+      left: 10px;
       background: rgba(15, 23, 42, 0.85);
       color: #fff;
       font-size: 0.75rem;
@@ -116,6 +157,24 @@
       padding: 0.25rem 0.65rem;
       border-radius: 6px;
       backdrop-filter: blur(4px);
+    }
+
+    .upload-label {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: #0f172a;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .upload-label input {
+      display: none;
     }
 
     .card-body {
@@ -167,6 +226,12 @@
 </head>
 <body>
   <div class="container">
+
+    <div class="editor-bar" id="editorBar">
+      <p>📸 <strong>Passo rápido:</strong> Toque em <em>"Escolher Foto"</em> em cada item abaixo para colocar os prints da sua galeria. Depois, toque no botão verde para copiar o código final já com as imagens!</p>
+      <button class="export-btn" onclick="copiarCodigoFinal()">📋 Copiar Código Pronto (com as fotos)</button>
+    </div>
+
     <header>
       <h1>🎁 Opções de Presente</h1>
       <p class="subtitle">Algumas ideias para facilitar a vida no amigo secreto!</p>
@@ -181,36 +246,28 @@
 
       <!-- ITEM 1 -->
       <article class="card">
-        <div class="art-wrapper" style="background: linear-gradient(135deg, #1e1b4b, #312e81);">
+        <div class="img-wrapper">
           <span class="store-badge">Amazon</span>
-          <svg width="110" height="110" viewBox="0 0 120 120" fill="none">
-            <rect x="46" y="6" width="28" height="24" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-            <rect x="46" y="90" width="28" height="24" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-            <circle cx="60" cy="60" r="36" fill="#090d16" stroke="#94a3b8" stroke-width="4"/>
-            <rect x="96" y="55" width="5" height="10" rx="2" fill="#94a3b8"/>
-            <path d="M60 40V60L74 52" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="60" cy="60" r="3" fill="#f43f5e"/>
-          </svg>
+          <img id="img1" src="https://placehold.co/400x400/e2e8f0/1e293b?text=Smartwatch+Preto" alt="Smartwatch Redondo Preto" />
+          <label class="upload-label">📷 Escolher Foto
+            <input type="file" accept="image/*" onchange="carregarFoto(event, 'img1')" />
+          </label>
         </div>
         <div class="card-body">
           <h2 class="card-title">Smartwatch Redondo Preto</h2>
-          <p class="card-note">Cor: <strong>Preto</strong> — Modelo com tela redonda na Amazon.</p>
+          <p class="card-note">Cor: <strong>Preto</strong> — Disponível na Amazon.</p>
           <a href="https://a.co/d/091fLzqJ" target="_blank" rel="noopener noreferrer" class="btn">Ver na loja ↗</a>
         </div>
       </article>
 
       <!-- ITEM 2 -->
       <article class="card">
-        <div class="art-wrapper" style="background: linear-gradient(135deg, #422006, #713f12);">
+        <div class="img-wrapper">
           <span class="store-badge">Mercado Livre</span>
-          <svg width="110" height="110" viewBox="0 0 120 120" fill="none">
-            <circle cx="42" cy="52" r="24" fill="#18181b" stroke="#a1a1aa" stroke-width="3"/>
-            <circle cx="42" cy="52" r="10" stroke="#facc15" stroke-width="2.5"/>
-            <circle cx="80" cy="52" r="24" fill="#18181b" stroke="#a1a1aa" stroke-width="3"/>
-            <circle cx="80" cy="52" r="10" stroke="#facc15" stroke-width="2.5"/>
-            <rect x="42" y="88" width="36" height="14" rx="4" fill="#27272a" stroke="#a1a1aa" stroke-width="2"/>
-            <rect x="55" y="81" width="10" height="7" rx="1" fill="#d4d4d8"/>
-          </svg>
+          <img id="img2" src="https://placehold.co/400x400/fef08a/1e293b?text=Microfone+Lapela+J6" alt="Microfone de Lapela Sem Fio Duplo J6" />
+          <label class="upload-label">📷 Escolher Foto
+            <input type="file" accept="image/*" onchange="carregarFoto(event, 'img2')" />
+          </label>
         </div>
         <div class="card-body">
           <h2 class="card-title">Microfone de Lapela Sem Fio Duplo J6</h2>
@@ -221,16 +278,12 @@
 
       <!-- ITEM 3 -->
       <article class="card">
-        <div class="art-wrapper" style="background: linear-gradient(135deg, #0c4a6e, #0369a1);">
+        <div class="img-wrapper">
           <span class="store-badge">Amazon</span>
-          <svg width="110" height="110" viewBox="0 0 120 120" fill="none">
-            <rect x="28" y="14" width="64" height="92" rx="6" fill="#e0f2fe" stroke="#bae6fd" stroke-width="2"/>
-            <rect x="28" y="14" width="10" height="92" rx="2" fill="#0284c7"/>
-            <path d="M46 76L62 46L78 76H46Z" fill="#0369a1"/>
-            <path d="M58 76L70 54L84 76H58Z" fill="#38bdf8"/>
-            <line x1="46" y1="28" x2="82" y2="28" stroke="#0c4a6e" stroke-width="3" stroke-linecap="round"/>
-            <line x1="50" y1="36" x2="78" y2="36" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
+          <img id="img3" src="https://placehold.co/400x400/bae6fd/1e293b?text=O+Silmarillion" alt="Livro O Silmarillion - J.R.R. Tolkien" />
+          <label class="upload-label">📷 Escolher Foto
+            <input type="file" accept="image/*" onchange="carregarFoto(event, 'img3')" />
+          </label>
         </div>
         <div class="card-body">
           <h2 class="card-title">Livro: O Silmarillion — J.R.R. Tolkien</h2>
@@ -241,30 +294,28 @@
 
       <!-- ITEM 4 -->
       <article class="card">
-        <div class="art-wrapper" style="background: linear-gradient(135deg, #450a0a, #7f1d1d);">
+        <div class="img-wrapper">
           <span class="store-badge">Berzerk</span>
-          <svg width="110" height="110" viewBox="0 0 120 120" fill="none">
-            <path d="M36 22L14 38L24 54L36 46V98H84V46L96 54L106 38L84 22H72C70 28 65 32 60 32C55 32 50 28 48 22H36Z" fill="#18181b" stroke="#f87171" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M48 56L54 48L60 54L66 48L72 56V72L60 80L48 72V56Z" stroke="#ef4444" stroke-width="2.5" stroke-linejoin="round"/>
-          </svg>
+          <img id="img4" src="https://placehold.co/400x400/fecaca/1e293b?text=Oversized+Bear" alt="Camiseta Oversized Bear - Berzerk" />
+          <label class="upload-label">📷 Escolher Foto
+            <input type="file" accept="image/*" onchange="carregarFoto(event, 'img4')" />
+          </label>
         </div>
         <div class="card-body">
           <h2 class="card-title">Camiseta Oversized Bear — Berzerk</h2>
-          <p class="card-note">Tamanho: <strong>M</strong> — Estampa Bear na Berzerk.</p>
+          <p class="card-note">Tamanho: <strong>M</strong> — Loja oficial Berzerk.</p>
           <a href="https://berzerk.com.br/products/oversized-bear" target="_blank" rel="noopener noreferrer" class="btn">Ver na loja ↗</a>
         </div>
       </article>
 
       <!-- ITEM 5 -->
       <article class="card">
-        <div class="art-wrapper" style="background: linear-gradient(135deg, #052e16, #14532d);">
+        <div class="img-wrapper">
           <span class="store-badge">Amazon</span>
-          <svg width="110" height="110" viewBox="0 0 120 120" fill="none">
-            <rect x="26" y="14" width="68" height="92" rx="10" fill="#16a34a" stroke="#4ade80" stroke-width="2.5"/>
-            <circle cx="60" cy="56" r="20" fill="#ffffff"/>
-            <path d="M47 45C54 51 66 51 73 45M46 66C53 57 67 57 74 66" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
-            <text x="60" y="94" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="13">R$ 100</text>
-          </svg>
+          <img id="img5" src="https://placehold.co/400x400/bbf7d0/1e293b?text=Gift+Card+Xbox+100" alt="Cartão Presente Xbox R$ 100" />
+          <label class="upload-label">📷 Escolher Foto
+            <input type="file" accept="image/*" onchange="carregarFoto(event, 'img5')" />
+          </label>
         </div>
         <div class="card-body">
           <h2 class="card-title">Cartão Presente Digital Xbox — R$ 100</h2>
@@ -279,5 +330,57 @@
       Qualquer uma das opções acima já vai deixar o presenteado muito feliz!
     </footer>
   </div>
+
+  <script id="editorScript">
+    function carregarFoto(event, imgId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgTemp = new Image();
+        imgTemp.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxSide = 600;
+          let w = imgTemp.width;
+          let h = imgTemp.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+            else { w = Math.round(w * maxSide / h); h = maxSide; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(imgTemp, 0, 0, w, h);
+          document.getElementById(imgId).src = canvas.toDataURL('image/jpeg', 0.82);
+        };
+        imgTemp.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function copiarCodigoFinal() {
+      const clone = document.documentElement.cloneNode(true);
+      const bar = clone.querySelector('#editorBar');
+      if (bar) bar.remove();
+      clone.querySelectorAll('.upload-label').forEach(el => el.remove());
+      const script = clone.querySelector('#editorScript');
+      if (script) script.remove();
+
+      const htmlFinal = '<!DOCTYPE html>\n' + clone.outerHTML;
+      navigator.clipboard.writeText(htmlFinal).then(() => {
+        alert('✅ Código copiado! Agora vá no seu index.html no GitHub, apague tudo, cole esse novo código e salve.');
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = htmlFinal;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        alert('✅ Código copiado! Agora cole no seu index.html no GitHub e salve.');
+      });
+    }
+  </script>
 </body>
 </html>
